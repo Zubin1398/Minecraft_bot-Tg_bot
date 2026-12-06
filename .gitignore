@@ -155,3 +155,17 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+config.json
+config.backup.json
+.config.check-*.json
+.env
+.env.*
+gui/.ipc/
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+logs/
+*.log
+npm-debug.log*
