@@ -88,7 +88,7 @@ npm install
 
 **2) Конфиг**
 
-Открыть `config.json` или `gui.bat` и заполнить:
+Открыть `config.json` или `gui.bat`(вкладка Конфиг) и заполнить:
 
 - `telegram.token` - токен от [@BotFather](https://t.me/BotFather);
 - `telegram.owners` - свой Telegram id (узнать: [@userinfobot](https://t.me/userinfobot));
