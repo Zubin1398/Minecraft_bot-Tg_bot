@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="stylesheet" href="/bot/bot.css?v=__VER__"/>
+<title>mc-tg-bot - бот</title>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="bot-head">
+    <div class="bot-title">
+      <div class="bot-name" id="botName">Бот не подключён</div>
+      <div class="bot-beta">вкладка в бета-тесте</div>
+      <div class="bot-host" id="botHost">-</div>
+    </div>
+    <div class="bot-meta">
+      <span class="status-pill is-off" id="statusPill">Выключен</span>
+      <span class="stat" title="Здоровье"><i class="hp"></i><b id="hp">-</b></span>
+      <span class="stat" title="Голод"><i class="food"></i><b id="food">-</b></span>
+      <span class="stat" title="Уровень"><i class="xp"></i><b id="xp">-</b></span>
+      <span class="stat stat-xyz" title="Координаты"><b id="xyz">-</b></span>
+    </div>
+  </header>
+
+  <!-- Чат -->
+  <section class="card chat-card">
+    <div class="card-head">
+      <h2>Чат</h2>
+      <button class="btn btn-quiet btn-sm" id="btnClearChat" type="button">Очистить</button>
+    </div>
+    <div class="chat-window" id="chat" aria-live="polite"></div>
+    <form class="command-row" id="commandForm">
+      <input id="commandInput" class="input" type="text" placeholder="Команда или текст в чат" autocomplete="off" maxlength="256"/>
+      <button id="sendCommand" class="btn btn-primary" type="submit">Отправить</button>
+    </form>
+    <div class="command-hint" id="commandHint">Со слэшем - команда сервера, без слэша - сообщение в чат</div>
+  </section>
+
+  <!-- Инвентарь: окно как в Minecraft -->
+  <section class="card gui-card">
+    <div class="card-head">
+      <h2 id="guiTitle">Инвентарь</h2>
+      <div class="card-tools">
+        <span class="hint" id="guiHint">-</span>
+        <button class="btn btn-quiet btn-sm" id="btnInvRefresh" type="button">Обновить</button>
+      </div>
+    </div>
+    <div class="mc-gui-stage" id="mcStage">
+      <div class="mc-panel" id="mcPanel">
+        <div class="mc-title" id="mcTitle">Инвентарь</div>
+        <div class="mc-grid" id="mcContainer" hidden></div>
+        <div class="mc-sep" id="mcSep" hidden></div>
+        <div class="mc-grid" id="mcInv"></div>
+        <div class="mc-gap"></div>
+        <div class="mc-grid mc-hotbar" id="mcHotbar"></div>
+      </div>
+    </div>
+    <div class="inv-legend">
+      <span><b>ЛКМ</b> - меню действий</span>
+      <span><b>ПКМ</b> - взять в руку</span>
+      <span><b>Shift+ЛКМ</b> - выбросить</span>
+    </div>
+  </section>
+
+  <!-- Карта в руке -->
+  <section class="card map-card" id="mapCard" hidden>
+    <div class="card-head">
+      <h2>Карта в руке</h2>
+      <div class="card-tools">
+        <span class="hint" id="mapHint">-</span>
+        <button class="btn btn-quiet btn-sm" id="btnMapZoom" type="button">Увеличить</button>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <canvas id="mapCanvas" width="384" height="384" class="map-canvas"></canvas>
+      <div class="map-side">
+        <div class="map-meta" id="mapMeta">-</div>
+        <p class="map-help">Открыта карта из руки бота. Если номер капчи нарисован на карте - он виден здесь.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Скриншоты -->
+  <section class="card shots-card">
+    <div class="card-head">
+      <h2>Скриншоты</h2>
+      <div class="card-tools">
+        <span class="hint" id="shotsHint">-</span>
+        <button class="btn btn-primary btn-sm" id="btnShot" type="button">Сделать скриншот</button>
+      </div>
+    </div>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <div class="bot-foot">
+    <span id="botFooter">Вкладка работает при запущенном боте</span>
+  </div>
+</div>
+
+<div class="slot-menu" id="slotMenu" hidden>
+  <div class="slot-menu-title" id="slotMenuTitle">Слот</div>
+  <button type="button" data-act="equip">Взять в руку</button>
+  <button type="button" data-act="use">ПКМ - использовать</button>
+  <button type="button" data-act="move">Переместить</button>
+  <button type="button" data-act="drop" class="is-danger">Выбросить</button>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button" title="Закрыть">×</button>
+  <img id="lightboxImg" alt="Скриншот"/>
+</div>
+
+<script src="/bot/bot.js?v=__VER__"></script>
+</body>
+</html>

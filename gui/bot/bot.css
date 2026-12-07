@@ -1,0 +1,471 @@
+:root {
+  color-scheme: dark;
+  --backdrop: #15181d;
+  --surface: #1c2027;
+  --surface-raised: #22272f;
+  --surface-control: #2a2f38;
+  --surface-control-hover: #333945;
+  --stroke: rgba(255, 255, 255, 0.07);
+  --stroke-strong: rgba(255, 255, 255, 0.12);
+  --text: #eef1f5;
+  --text-dim: #a2acb8;
+  --text-faint: #6f7885;
+  --accent: #5a9cf8;
+  --ok: #3dc38a;
+  --danger: #f2726a;
+  --warn: #f2c14e;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+  --font-mc: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+  /* ячейка как в Minecraft: 36 px, 2 px отступа */
+  --mc-cell: 36px;
+  --mc-gap: 2px;
+  --mc-panel: #c6c6c6;
+  --mc-panel-edge: #555555;
+  --mc-slot-dark: #555555;
+  --mc-slot-light: #ffffff;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: var(--backdrop);
+  color: var(--text);
+  font: 400 13.5px/1.45 var(--font);
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 18px;
+  min-height: 100vh;
+}
+
+/* ---------------- Шапка ---------------- */
+.bot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.bot-name { font: 600 17px/1.2 var(--font-display); }
+.bot-host { color: var(--text-faint); font-size: 12px; margin-top: 2px; font-family: var(--font-mono); }
+
+.bot-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+.status-pill {
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-control);
+  color: var(--text-dim);
+}
+.status-pill.is-on { background: rgba(61, 195, 138, 0.16); color: #9fe8c6; }
+.status-pill.is-off { background: rgba(242, 114, 106, 0.14); color: #ffb3ad; }
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+.stat i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.stat i.hp { background: #e05555; }
+.stat i.food { background: #c98a3c; }
+.stat i.xp { background: #6cc35f; }
+.stat-xyz { color: var(--text); }
+
+/* ---------------- Карточки ---------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.card-head h2 { margin: 0; font: 600 14px/1.3 var(--font); }
+.card-tools { display: flex; align-items: center; gap: 10px; }
+.hint { color: var(--text-faint); font-size: 12px; }
+
+/* ---------------- Чат ---------------- */
+.chat-window {
+  height: 300px;
+  overflow-y: auto;
+  background: #10131a;
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  padding: 12px;
+  font-family: var(--font-mc);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "calt" 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-message { padding: 1px 0; color: #f2f4f7; }
+.chat-message.is-bot { color: #a8d8ff; }
+.chat-message.is-system { color: #8fc7a9; font-style: italic; }
+.chat-message.is-error { color: #ff9a93; }
+.chat-message .t { color: var(--text-faint); margin-right: 8px; font-size: 11px; }
+.chat-message.is-empty { color: var(--text-faint); font-style: italic; }
+
+.command-row { display: flex; gap: 8px; margin-top: 10px; }
+
+.input {
+  height: 34px;
+  width: 100%;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--stroke-strong);
+  background: var(--surface-control);
+  color: var(--text);
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.input:focus { border-color: var(--accent); box-shadow: inset 0 -2px 0 0 var(--accent); }
+
+.btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid var(--stroke-strong);
+  background: var(--surface-control);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-control-hover); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-sm { height: 26px; padding: 0 10px; font-size: 12.5px; }
+.btn-quiet { background: transparent; border-color: transparent; color: var(--text-dim); }
+.btn-quiet:hover { background: var(--surface-control); color: var(--text); }
+.btn-primary { background: var(--accent); border-color: transparent; color: #0c1420; font-weight: 600; }
+.btn-primary:hover { background: #74adfb; }
+
+.command-hint { margin-top: 6px; color: var(--text-faint); font-size: 11.5px; }
+
+/* ---------------- Окно как в Minecraft ---------------- */
+.mc-gui-stage {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 2px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,0.03), transparent 60%),
+    #10131a;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.mc-panel {
+  /* повторяет пропорции окна инвентаря: серая панель с тёмной каймой */
+  background: var(--mc-panel);
+  border: 2px solid var(--mc-panel-edge);
+  border-radius: 3px;
+  padding: 10px 10px 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 0 1px #ffffff;
+  color: #3a3a3a;
+  min-width: calc(9 * (var(--mc-cell) + var(--mc-gap)) - var(--mc-gap) + 20px);
+}
+
+.mc-title {
+  font: 700 13px/1.2 var(--font);
+  letter-spacing: 0.2px;
+  margin: 0 2px 8px;
+  color: #404040;
+}
+
+.mc-grid {
+  display: grid;
+  grid-template-columns: repeat(9, var(--mc-cell));
+  grid-auto-rows: var(--mc-cell);
+  gap: var(--mc-gap);
+}
+
+.mc-sep { height: 10px; }
+.mc-gap { height: 4px; }
+
+/* ячейка: светлая рамка сверху-слева, тёмная снизу-справа, как в оригинале */
+.mc-slot {
+  position: relative;
+  width: var(--mc-cell);
+  height: var(--mc-cell);
+  background: #8b8b8b;
+  border: 0;
+  padding: 0;
+  box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: outline-color 100ms ease, background 100ms ease;
+  outline: 2px solid transparent;
+}
+
+.mc-slot.is-empty { cursor: default; }
+
+.mc-slot:hover,
+.mc-slot:focus-visible {
+  background: #b9b9b9;
+  outline-color: #ffffff;
+  z-index: 2;
+}
+
+.mc-slot.is-selected { outline-color: var(--warn); }
+
+.mc-slot img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.mc-slot .fallback {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 4px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font: 700 9px/1 var(--font);
+  text-align: center;
+  overflow: hidden;
+  padding: 1px;
+  border-radius: 2px;
+}
+
+.mc-slot .count {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font: 700 13px/1 var(--font-mono);
+  color: #fff;
+  text-shadow: 2px 2px 0 #3f3f3f;
+  z-index: 3;
+}
+
+.mc-slot .num {
+  position: absolute;
+  left: 2px;
+  top: 0;
+  font: 600 9px/1 var(--font-mono);
+  color: rgba(70, 70, 70, 0.65);
+  z-index: 2;
+}
+
+.mc-hotbar { margin-top: 0; }
+
+.inv-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+.inv-legend b { color: var(--text-dim); font-weight: 600; }
+
+/* ---------------- Меню слота ---------------- */
+.slot-menu {
+  position: fixed;
+  display: none;
+  z-index: 9000;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--surface-raised);
+  border: 1px solid var(--stroke-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+.slot-menu.is-open { display: block; }
+
+.slot-menu-title {
+  padding: 4px 8px 8px;
+  color: var(--text-faint);
+  font-size: 11.5px;
+  border-bottom: 1px solid var(--stroke);
+  margin-bottom: 4px;
+}
+
+.slot-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.slot-menu button:hover { background: var(--surface-control-hover); }
+.slot-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.slot-menu button.is-danger { color: #ffb3ad; }
+.slot-menu button:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------------- Скриншоты ---------------- */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.shots-empty { grid-column: 1 / -1; color: var(--text-faint); font-size: 12.5px; }
+
+.shot {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  background: #10131a;
+  cursor: zoom-in;
+}
+.shot img { display: block; width: 100%; height: 150px; object-fit: cover; image-rendering: pixelated; }
+.shot .shot-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+.shot .shot-del {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.shot:hover .shot-del { opacity: 1; }
+.shot .shot-del:hover { background: #c42b1c; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(8, 10, 14, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+.lightbox.is-open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); image-rendering: pixelated; }
+.lightbox img:not([src]), .lightbox img[src=''] { display: none; }
+.lightbox-close {
+  position: absolute;
+  right: 20px;
+  top: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--stroke-strong);
+  background: var(--surface-control);
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.bot-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-faint);
+  font-size: 12px;
+  padding-bottom: 4px;
+}
+
+@media (max-width: 760px) {
+  :root { --mc-cell: 30px; }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #343a44; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------------- Карта в руке ---------------- */
+.map-wrap {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.map-canvas {
+  width: 384px;
+  height: 384px;
+  image-rendering: pixelated;
+  border: 3px solid #8b8b8b;
+  border-radius: 3px;
+  background: #1a1a1a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  cursor: zoom-in;
+}
+
+.map-canvas.is-zoom {
+  width: 640px;
+  height: 640px;
+  cursor: zoom-out;
+}
+
+.map-side { flex: 1; min-width: 200px; }
+.map-meta { color: var(--text-dim); font-family: var(--font-mono); font-size: 12.5px; }
+.map-help { margin-top: 8px; color: var(--text-faint); font-size: 12px; max-width: 42ch; }
+
+@media (max-width: 900px) {
+  .map-canvas { width: 100%; height: auto; aspect-ratio: 1; }
+  .map-canvas.is-zoom { width: 100%; height: auto; }
+}
+
+.bot-beta {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: rgba(242, 193, 78, 0.16);
+  color: #f2d27a;
+  font-size: 10.5px;
+  font-weight: 600;
+}

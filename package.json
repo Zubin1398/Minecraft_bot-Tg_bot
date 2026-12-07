@@ -1,0 +1,33 @@
+{
+  "name": "mc-tg-bot",
+  "version": "2.8.1",
+  "description": "Minecraft-бот (mineflayer) с управлением из Telegram через кнопки и команды: кадры, меню сервера, сундуки, автоудары, прокси, автоперезаход с уведомлениями",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "gui": "node gui/launch.js",
+    "gui:browser": "node gui/launch.js --browser",
+    "test": "node --test --test-force-exit test.js test/config-proxy.test.js test/kick.test.js test/socks5.test.js test/captcha.test.js test/roles.test.js test/map.test.js && node gui/ui.test.js"
+  },
+  "keywords": [
+    "minecraft",
+    "mineflayer",
+    "telegram",
+    "grammy",
+    "bot",
+    "automation",
+    "proxy"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "grammy": "^1.48.0",
+    "mineflayer": "^4.39.0",
+    "prismarine-chat": "^1.13.0"
+  }
+}

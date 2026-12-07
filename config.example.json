@@ -1,0 +1,71 @@
+{
+  "telegram": {
+    "token": "123456:AAExampleTokenFromBotFather",
+    "owners": [
+      123456789
+    ],
+    "users": [
+      111111111,
+      222222222
+    ],
+    "trustUsers": true
+  },
+  "minecraft": {
+    "host": "mc.example.net",
+    "port": 25565,
+    "nick": "KOHOP_5454",
+    "version": "1.21.11",
+    "auth": "offline",
+    "password": "СМЕНИ_МЕНЯ",
+    "loginCommand": "/login {password}",
+    "autoLogin": true,
+    "autoLoginPromptMs": 8000,
+    "autoLoginDelayMs": 400,
+    "autoLoginWaitCaptchaMs": 20000
+  },
+  "proxy": {
+    "enabled": false,
+    "url": "socks5://user:pass@127.0.0.1:1080"
+  },
+  "autoclick": {
+    "intervalMs": 900,
+    "aimHits": 3,
+    "range": 3.5,
+    "jitterPct": 15
+  },
+  "stream": {
+    "intervalMs": 4000
+  },
+  "reconnect": {
+    "enabled": true,
+    "initialDelayMs": 5000,
+    "maxDelayMs": 60000
+  },
+  "captcha": {
+    "enabled": true,
+    "keywords": [
+      "капча",
+      "капчу",
+      "captcha",
+      "botfilter",
+      "bot filter",
+      "не робот",
+      "вы не робот",
+      "я не робот",
+      "робот",
+      "бот",
+      "номер с картинки",
+      "номер на картинке",
+      "цифры с картинки",
+      "код с картинки",
+      "введите номер",
+      "введите код"
+    ],
+    "ignore": [
+      "пример капчи"
+    ],
+    "throttleMs": 15000,
+    "cooldownMs": 60000,
+    "historySize": 40
+  }
+}
