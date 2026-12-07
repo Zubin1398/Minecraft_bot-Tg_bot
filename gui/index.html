@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru" data-win="__WIN_SIZE__">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6f4f'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h13' stroke='%23d9f3e5' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"/>
+<title>mc-tg-bot</title>
+<link rel="stylesheet" href="style.css?v=__VER__"/>
+</head>
+<body>
+<div class="shell" id="shell">
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-name">mc-tg-bot</div>
+    <div class="titlebar-spacer"></div>
+    <button class="tb-btn" type="button" data-win="min" title="Свернуть">&#xE921;</button>
+    <button class="tb-btn" type="button" data-win="max" title="Развернуть">&#xE922;</button>
+    <button class="tb-btn tb-close" type="button" data-win="close" title="Закрыть">&#xE8BB;</button>
+  </div>
+  <div class="body">
+
+  <!-- Сайдбар -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h10M4 17h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">mc-tg-bot</div>
+        <div class="brand-sub">Пульт бота</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item is-active" data-tab="dashboard" type="button">
+        <span class="nav-icon" aria-hidden="true">◉</span><span>Пульт</span><span class="nav-count" id="navCount"></span>
+      </button>
+      <button class="nav-item" data-tab="bot" type="button">
+        <span class="nav-icon" aria-hidden="true">▶</span><span>Бот</span><span class="nav-beta">бета</span>
+      </button>
+      <button class="nav-item" data-tab="config" type="button">
+        <span class="nav-icon" aria-hidden="true">⚙</span><span>Конфиг</span>
+      </button>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="rail-log-hint">Лог пишется в <code>logs/bot.log</code></div>
+      <div class="rail-version">v2.8.1</div>
+    </div>
+  </aside>
+
+  <!-- Контент -->
+  <main class="content">
+
+    <!-- ===== ПУЛЬТ ===== -->
+    <section class="tab is-active" id="tab-dashboard">
+      <header class="page-head">
+        <div>
+          <h1>Пульт</h1>
+          <p class="page-sub">Запусти бота и дёргай то, что нужно, не открывая Telegram.</p>
+        </div>
+      </header>
+
+      <!-- Карточка запуска -->
+      <section class="card launch" id="launchCard">
+        <div class="launch-left">
+          <div class="pill" id="statusPill" aria-live="polite">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span class="pill-text">Проверяю…</span>
+          </div>
+          <div class="launch-detail" id="statusDetail"></div>
+          <div class="launch-who" id="whoLine"></div>
+        </div>
+        <div class="launch-actions">
+          <button class="btn btn-primary btn-lg" id="btnStart" type="button">Запустить бота</button>
+          <button class="btn btn-ghost btn-lg" id="btnRestart" type="button">Перезапустить</button>
+          <button class="btn btn-danger btn-lg" id="btnStop" type="button">Остановить</button>
+        </div>
+      </section>
+      <div class="quick">
+        <div class="switch" role="group" aria-label="Куда отправить">
+          <button class="seg is-active" type="button" data-send="chat">В чат Minecraft</button>
+          <button class="seg" type="button" data-send="tg">В Telegram</button>
+        </div>
+        <input class="input quick-input" id="quickText" type="text" placeholder="Текст сообщения"/>
+        <button class="btn btn-primary btn-lg" id="btnQuickSend" type="button">Отправить</button>
+      </div>
+      <div class="quick-note" id="quickNote">В чат Minecraft - текст в игре от бота. В Telegram - владельцам по списку из конфига.</div>
+
+      <div class="grid-2">
+        <!-- Команды -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Команды</h2>
+            <div class="hint" id="cmdHint">Клик выполняет команду внутри бота, без Telegram</div>
+          </div>
+          <div class="command-groups" id="commandGroups"></div>
+        </section>
+
+        <!-- Лог -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Лог</h2>
+            <div class="card-tools">
+              <span class="hint" id="logState">-</span>
+              <button class="btn btn-quiet btn-sm" id="btnClearLog" type="button" title="Прокрутить вниз">В конец</button>
+            </div>
+          </div>
+          <pre class="log" id="log" aria-live="polite"></pre>
+        </section>
+      </div>
+
+      <!-- Создать бота -->
+      <section class="card connect">
+        <div class="card-head">
+          <h2>Создать бота в Telegram</h2>
+          <span class="hint">Токен вставляет кнопкой, в буфер обмена попадает только он</span>
+        </div>
+        <div class="connect-row">
+          <div class="connect-text">
+            <p>Если токена ещё нет: <strong>@BotFather</strong> → <code>/newbot</code> → имя → бот пришлёт токен.</p>
+            <label class="check">
+              <input type="checkbox" id="tokenInClip"/>
+              <span>Положить токен сразу в буфер обмена</span>
+            </label>
+          </div>
+          <button class="btn btn-ghost" id="btnBotFather" type="button">Открыть @BotFather</button>
+        </div>
+        <div class="connect-row">
+          <div class="connect-text">
+            <p>Свой Telegram id нужен в <code>telegram.owners</code> или <code>telegram.users</code>.</p>
+            <label class="check">
+              <input type="checkbox" id="idInClip" checked/>
+              <span>Положить id в буфер обмена</span>
+            </label>
+          </div>
+          <button class="btn btn-ghost" id="btnUserInfo" type="button" data-id="777000">Открыть @userinfobot</button>
+        </div>
+
+      </section>
+    </section>
+
+    <!-- ===== БОТ ===== -->
+    <section class="tab" id="tab-bot">
+      <iframe id="botFrame" class="bot-frame" title="Бот: чат, инвентарь, команды" loading="lazy"></iframe>
+    </section>
+
+    <!-- ===== КОНФИГ ===== -->
+    <section class="tab" id="tab-config">
+      <header class="page-head">
+        <div>
+          <h1>Конфиг</h1>
+          <p class="page-sub">Файл <code>config.json</code>. При сохранении старая версия кладётся в <code>config.backup.json</code>.</p>
+        </div>
+        <div class="page-head-actions">
+          <span class="hint" id="saveState"></span>
+          <button class="btn btn-primary" id="btnSave" type="button">Сохранить</button>
+        </div>
+      </header>
+
+      <div class="config-grid">
+        <section class="card">
+          <h2 class="is-telegram">Telegram</h2>
+          <label class="field">
+            <span class="field-label">Токен</span>
+            <div class="field-with-action">
+              <input class="input" id="cfgToken" type="password" autocomplete="off" spellcheck="false"/>
+              <button class="btn btn-quiet btn-sm" id="btnShowToken" type="button">Показать</button>
+            </div>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Владельцы <span class="field-note">id через запятую</span></span>
+              <input class="input" id="cfgOwners" spellcheck="false" placeholder="123456789"/>
+            </label>
+            <label class="field">
+              <span class="field-label">Пользователи <span class="field-note">добавь кнопкой ниже</span></span>
+              <input class="input" id="cfgUsers" spellcheck="false" placeholder="пусто"/>
+            </label>
+          </div>
+          <div class="user-add">
+            <span class="field-label">Добавить пользователя</span>
+            <div class="user-add-row">
+              <input class="input" id="newUserId" type="text" inputmode="numeric" placeholder="Telegram id, например 123456789"/>
+              <button class="btn" id="btnAddUser" type="button">Добавить</button>
+            </div>
+            <div class="chips" id="userChips"></div>
+          </div>
+          <label class="check check-lg">
+            <input type="checkbox" id="cfgTrust"/>
+            <span>Доверять пользователям - те же права, что у владельца</span>
+          </label>
+          <p class="field-help">По умолчанию включено: кого добавил в «Пользователи», тому и доверяешь.</p>
+          <div class="send-box" id="sendBox">
+          <label for="sendText" class="field-label">Проверить отправку сообщения в Telegram от имени бота <span class="field-note">в поле - свободный текст, Enter отправляет</span></label>
+          <div class="send-row" id="sendRow">
+            <select id="sendTo" class="input send-to" title="Кому отправить"></select>
+            <input id="sendText" class="input input-grow" type="text" placeholder="Текст сообщения"/>
+            <button class="btn btn-primary" id="btnSend" type="button">Отправить</button>
+          </div>
+        </div>
+      </section>
+
+        <section class="card">
+          <h2 class="is-server">Minecraft</h2>
+          <div class="field-row">
+            <label class="field field-grow">
+              <span class="field-label">Сервер</span>
+              <input class="input" id="cfgHost" spellcheck="false" placeholder="mc.example.net"/>
+            </label>
+            <label class="field field-port">
+              <span class="field-label">Порт</span>
+              <input class="input" id="cfgPort" type="number" min="1" max="65535"/>
+            </label>
+            <label class="field field-ver">
+              <span class="field-label">Версия</span>
+              <select class="input" id="cfgVersion"></select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Ник</span>
+              <input class="input" id="cfgNick" spellcheck="false"/>
+            </label>
+            <label class="field">
+              <span class="field-label">Пароль <span class="field-note">для /login</span></span>
+              <input class="input" id="cfgPassword" type="password" autocomplete="off"/>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field field-grow">
+              <span class="field-label">Команда входа <span class="field-note">{password} подставится сам</span></span>
+              <input class="input" id="cfgLogin" spellcheck="false" placeholder="/login {password}"/>
+            </label>
+            <label class="field field-short">
+              <span class="field-label">Авторизация</span>
+              <select class="input" id="cfgAuth">
+                <option value="offline">offline</option>
+                <option value="microsoft">microsoft</option>
+              </select>
+            </label>
+          </div>
+          <label class="check check-lg">
+            <input type="checkbox" id="cfgAutoLogin"/>
+            <span>Авто-логин - отправлять команду входа сразу после входа в мир</span>
+          </label>
+          <p class="field-help" id="loginPreview"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="is-proxy">Прокси</h2>
+          <label class="check check-lg">
+            <input type="checkbox" id="cfgProxyOn"/>
+            <span>Подключаться через прокси</span>
+          </label>
+          <label class="field">
+            <span class="field-label accent-proxy">Адрес прокси</span>
+            <input class="input" id="cfgProxyUrl" spellcheck="false" placeholder="socks5://user:pass@127.0.0.1:1080"/>
+          </label>
+          <div class="proxy-check">
+            <button class="btn btn-ghost btn-sm" id="btnCheckProxy" type="button">Проверить прокси</button>
+            <span class="proxy-result" id="proxyResult"></span>
+          </div>
+          <p class="field-help">Поддерживаются http://, https://, socks5:// и socks5h:// (DNS у прокси).</p>
+        </section>
+
+        <section class="card">
+          <h2 class="is-behaviour">Поведение</h2>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label is-ms">Интервал автоударов</span>
+              <input class="input" id="cfgAimInterval" type="number" min="100" step="50"/>
+            </label>
+            <label class="field">
+              <span class="field-label">Ударов с наведением</span>
+              <input class="input" id="cfgAimHits" type="number" min="0" max="50"/>
+            </label>
+            <label class="field">
+              <span class="field-label">Разброс, <b class="accent-proxy">%</b></span>
+              <input class="input" id="cfgJitter" type="number" min="0" max="50"/>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label is-ms">Кадр стрима</span>
+              <input class="input" id="cfgStream" type="number" min="1000" step="500"/>
+            </label>
+            <label class="field">
+              <span class="field-label is-ms">Первая задержка перезахода</span>
+              <input class="input" id="cfgReconnect" type="number" min="1000" step="1000"/>
+            </label>
+          </div>
+          <label class="check check-lg">
+            <input type="checkbox" id="cfgCaptcha"/>
+            <span>Искать капчу в чате, action bar, титуле и окнах</span>
+          </label>
+          <label class="field">
+            <span class="field-label">Слова капчи <span class="field-note">через запятую</span></span>
+            <input class="input" id="cfgKeywords" spellcheck="false"/>
+          </label>
+        </section>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span id="footNote">Правки конфига применяются после перезагрузки бота.</span>
+    </footer>
+  </main>
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+<script src="app.js?v=__VER__"></script>
+</body>
+</html>
